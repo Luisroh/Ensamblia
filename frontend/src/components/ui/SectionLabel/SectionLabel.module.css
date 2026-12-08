@@ -1,0 +1,32 @@
+/* SectionLabel.module.css
+   Título de sección: texto en tinta con un punto del color de la sección.
+   Los textos llegan en mayúsculas ("INFORMACIÓN BÁSICA"); aquí se ven
+   como "Información básica". */
+.root {
+    display: inline-block;
+    align-self: flex-start;
+    padding-left: 18px;
+    font-family: var(--font-sans);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-black);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--ink);
+    text-transform: lowercase;
+    background: radial-gradient(circle, var(--dot, var(--yellow)) 5px, transparent 5.5px) left center / 12px 12px no-repeat;
+}
+
+.root::first-letter {
+    text-transform: uppercase;
+}
+
+.yellow { --dot: var(--yellow); }
+.green { --dot: var(--green-deep); }
+.blue { --dot: var(--blue-deep); }
+.purple { --dot: var(--purple-deep); }
+.coral { --dot: #D98A6A; }
+
+.dark {
+    --dot: var(--yellow);
+    color: var(--white);
+}

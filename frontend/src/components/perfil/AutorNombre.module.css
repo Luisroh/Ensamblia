@@ -1,0 +1,35 @@
+/* AutorNombre.module.css */
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-width: 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.link:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.plain {
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--text-muted);
+    cursor: default;
+}
+
+.miniAvatar {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+    margin-right: 4px;
+}

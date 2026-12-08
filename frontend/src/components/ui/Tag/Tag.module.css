@@ -1,0 +1,31 @@
+/* Tag.module.css */
+.root {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--ink);
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.sm {
+    padding: 2px 9px;
+    font-size: var(--fs-xs);
+}
+
+.md {
+    /* = base */
+}
+
+/* ── Colores (pasteles de la landing) ── */
+.yellow { background: var(--yellow-soft); color: var(--ink); }
+.green { background: var(--green); color: var(--ink); }
+.blue { background: var(--blue); color: var(--ink); }
+.purple { background: var(--purple); color: var(--ink); }
+.coral { background: var(--coral); color: var(--ink); }
+.neutral { background: var(--white); color: var(--ink); border-color: var(--line); }

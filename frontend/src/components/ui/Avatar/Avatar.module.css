@@ -1,0 +1,69 @@
+/* Avatar.module.css */
+.root {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-family: var(--font-sans);
+    font-weight: var(--fw-bold);
+    color: var(--ink);
+    border: 1px solid rgba(32, 37, 31, 0.08);
+    overflow: hidden;
+    user-select: none;
+}
+
+.sm {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+}
+
+.md {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+}
+
+.lg {
+    width: 56px;
+    height: 56px;
+    font-size: 18px;
+}
+
+/* ── Colores deterministas ── */
+.tone1 {
+    background: var(--blue);
+}
+
+.tone2 {
+    background: var(--green);
+}
+
+.tone3 {
+    background: var(--purple);
+}
+
+.tone4 {
+    background: var(--coral);
+}
+
+.tone5 {
+    background: var(--yellow-soft);
+}
+
+.tone6 {
+    background: #E7E1D4;
+}
+
+.toneNeutral {
+    background: var(--paper);
+}
+
+/* ── Imagen dentro del avatar ── */
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}

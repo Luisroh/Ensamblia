@@ -1,0 +1,54 @@
+/* ConversationItem.module.css */
+.item {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3);
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    width: calc(100% - 16px);
+    margin: 4px 8px 0;
+    text-align: left;
+    font-family: inherit;
+    transition: background var(--dur-fast) var(--ease-out);
+}
+
+.item:hover {
+    background: var(--paper);
+}
+
+.itemActive,
+.itemActive:hover {
+    background: var(--purple);
+    border-color: rgba(66, 56, 154, 0.15);
+}
+
+.meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nombre {
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.preview {
+    font-family: var(--font-sans);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

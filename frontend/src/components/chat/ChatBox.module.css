@@ -1,0 +1,178 @@
+/* ChatBox.module.css */
+.layout {
+    display: flex;
+    height: calc(100vh - 230px);
+    min-height: 460px;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+    width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+}
+
+.sidebarTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-4) var(--sp-4) var(--sp-3);
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebarTitle {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.emptySidebar {
+    padding: var(--sp-4);
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
+/* ── Área de chat ── */
+.chatArea {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.messagesArea {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    background: #F9F6F0;
+}
+
+/* ── Estados dentro del chat ── */
+.loadingBanner {
+    text-align: center;
+    padding: var(--sp-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+}
+
+.startBanner {
+    text-align: center;
+    padding: var(--sp-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.typingIndicator {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-style: italic;
+    padding: var(--sp-1) 0;
+}
+
+/* ── Edit bar ── */
+.editBar {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-4);
+    background: var(--yellow-soft);
+    border-top: 1px solid var(--border);
+    font-family: var(--font-sans);
+    font-size: var(--fs-xs);
+    color: var(--warning);
+}
+
+.cancelBtn {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    text-decoration: underline;
+}
+
+/* ── Empty pane ── */
+.emptyPane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-3);
+    color: var(--text-muted);
+}
+
+.emptyIcon {
+    font-size: 2.5rem;
+}
+
+.emptyText {
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    color: var(--text-muted);
+}
+
+/* ── Notice ── */
+.notice {
+    padding: var(--sp-6);
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    color: var(--warning);
+}
+
+.noticeLink {
+    color: var(--text-primary);
+    font-weight: var(--fw-semibold);
+    text-decoration: underline;
+}
+
+/* ── Responsive ── */
+/* Móvil: la lista ocupa toda la pantalla y, al abrir un chat, lo sustituye */
+@media (max-width: 700px) {
+    .layout {
+        height: calc(100vh - 170px);
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: 0;
+    }
+
+    .emptyPane {
+        display: none;
+    }
+
+    .layoutChatAbierto .sidebar {
+        display: none;
+    }
+
+    .messagesArea {
+        padding: var(--sp-3);
+    }
+}
+
+.layoutLoading {
+    align-items: center;
+    justify-content: center;
+}
