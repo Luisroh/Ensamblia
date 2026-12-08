@@ -28,6 +28,10 @@ if not ALLOWED_HOSTS or not ALLOWED_HOSTS[0]:
     raise ImproperlyConfigured(
         'ALLOWED_HOSTS debe estar definida en producción.'
     )
+# Render inyecta automáticamente el hostname externo
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 # ============================================================
 # CORS (restringido a los dominios permitidos)
