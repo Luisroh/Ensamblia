@@ -1,8 +1,3 @@
-"""
-Django settings for Ensamblia API — BASE.
-Configuración común a todos los entornos.
-"""
-
 from pathlib import Path
 from datetime import timedelta
 import os
@@ -240,7 +235,7 @@ STORAGES = {
             'access_key': MINIO_ACCESS_KEY,
             'secret_key': MINIO_SECRET_KEY,
             'bucket_name': MINIO_BUCKET_NAME,
-            'region_name': 'us-east-1',
+            'region_name': 'auto',
             'signature_version': 's3v4',
             'addressing_style': 'path',
             'default_acl': None,
@@ -260,7 +255,7 @@ STORAGES = {
             'access_key': MINIO_ACCESS_KEY,
             'secret_key': MINIO_SECRET_KEY,
             'bucket_name': MINIO_BUCKET_NAME,
-            'region_name': 'us-east-1',
+            'region_name': 'auto',
             'signature_version': 's3v4',
             'addressing_style': 'path',
             'default_acl': 'public-read',

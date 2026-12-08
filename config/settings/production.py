@@ -1,10 +1,3 @@
-"""
-Django settings for Ensamblia API — PRODUCTION.
-Configuración para producción.
-
-⚠️  Falla al arrancar si no están definidas las variables críticas.
-"""
-
 from .base import *
 import os
 from django.core.exceptions import ImproperlyConfigured
@@ -91,3 +84,22 @@ LOGGING = {
         'level': 'WARNING',
     },
 }
+
+# ============================================================
+# NEON (base de datos)
+# ============================================================
+import dj_database_url
+
+DATABASES = {
+    'default': dj_database_url.config(
+        default=os.getenv('DATABASE_URL'),
+        conn_max_age=600,
+        ssl_require=True,
+    )
+}
+
+# ============================================================
+# WHITENOISE (static files en producción)
+# ============================================================
+MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
