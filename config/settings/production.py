@@ -120,10 +120,9 @@ REDIS_URL = _require_env('REDIS_URL')
 
 CHANNEL_LAYERS = {
     'default': {
-        'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        'BACKEND': 'channels_redis.pubsub.RedisPubSubChannelLayer',
         'CONFIG': {
-            # Forzamos un timeout mayor al de por defecto (5s) para evitar cortes en reposo
-            'hosts': [{'address': REDIS_URL, 'socket_timeout': 20}],
+            'hosts': [REDIS_URL],
         },
     },
 }
