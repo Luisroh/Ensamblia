@@ -1,15 +1,39 @@
-# Ensamblia
+# 🎸 Ensamblia
 
-Plataforma para conectar músicos, grupos y locales: perfiles, anuncios, chat,
-búsqueda de locales, match con motivos y calendario de eventos.
-API en Django + DRF + Channels, frontend en React + Vite.
+> **La red social para músicos, grupos y locales.**
+> Conecta, toca, crea. Encuentra tu banda, tu local, tu próximo escenario.
 
-Migrada desde Node.js/Express. El frontend se rediseñó completo en 2026
-siguiendo el design system del landing (amarillo/crema/ink + DM Mono).
+[![Web](https://img.shields.io/badge/🌐_Demo_en_vivo-ensamblia--frontend.onrender.com-FFDC36?style=for-the-badge&logo=render&logoColor=20251F)](https://ensamblia-frontend.onrender.com)
+[![API](https://img.shields.io/badge/🔌_API-ensamblia.onrender.com-202E2D?style=for-the-badge&logo=django&logoColor=FFDC36)](https://ensamblia.onrender.com/api/docs/)
+[![Tests Back](https://img.shields.io/badge/Back-330_tests-2D7258?style=for-the-badge&logo=pytest&logoColor=white)](#-tests)
+[![Tests Front](https://img.shields.io/badge/Front-317_tests-42389A?style=for-the-badge&logo=vitest&logoColor=white)](#-tests)
 
 ---
 
-## Qué hace
+## ✨ ¿Qué es Ensamblia?
+
+**Ensamblia** es una plataforma que conecta a **músicos, grupos y locales** en un mismo espacio.
+Perfiles, anuncios, chat en tiempo real, búsqueda de locales, match con motivos y calendario de eventos.
+
+Nació como proyecto final del ciclo **IFCD0112 (POO y Bases de Datos Relacionales)** y ha crecido hasta convertirse en una aplicación **full-stack completa**, migrada desde Node.js/Express a **Django + DRF + Channels** con un **rediseño integral del frontend** en 2026.
+
+> 🎨 El frontend sigue el design system del landing: **amarillo #FFDC36**, crema #FFFDF8, ink #20251F y tipografía **DM Mono + Inter**.
+
+---
+
+## 🚀 Demo
+
+| Recurso | Enlace |
+|---|---|
+| 🌐 **App desplegada** | [ensamblia-frontend.onrender.com](https://ensamblia-frontend.onrender.com) |
+| 🔌 **API + Swagger** | [ensamblia.onrender.com/api/docs/](https://ensamblia.onrender.com/api/docs/) |
+| ⚙️ **Admin Django** | [ensamblia.onrender.com/admin/](https://ensamblia.onrender.com/admin/) |
+
+> ⏳ El plan gratuito de Render duerme el servicio tras 15 min de inactividad. La primera visita puede tardar ~30-50s en despertar. UptimeRobot lo mantiene despierto con pings cada 5 min.
+
+---
+
+## 🎯 Qué hace
 
 - **Perfiles** de tipo músico, grupo o local. Un local añade ciudad, dirección, aforo y tipo (ensayo, sala, bar, teatro…).
 - **Anuncios** con comentarios y multimedia, y un bloque opcional **"¿Qué buscas?"** (tipo de perfil, instrumento, estilos).
@@ -17,11 +41,11 @@ siguiendo el design system del landing (amarillo/crema/ink + DM Mono).
 - **Locales** (`/locales`): búsqueda por tipo (ensayar o tocar), ciudad, comarca, aforo y estilo, ordenada por afinidad.
 - **Match** (`/match`): músicos, grupos, locales de ensayo, locales para tocar y anuncios que encajan contigo, con el motivo de cada sugerencia (cercanía, estilos en común, instrumento).
 - **Eventos** (`/eventos`): calendario mensual de conciertos y actuaciones, con detalle y publicación.
-- **Precios** (`/precios`): planes Free, Basic y Premium. Todavía sin pasarela de pago (ver #64).
+- **Precios** (`/precios`): planes Free, Basic y Premium. Todavía sin pasarela de pago.
 
 ---
 
-## Stack
+## 🧱 Stack
 
 ### Back
 
@@ -45,7 +69,7 @@ siguiendo el design system del landing (amarillo/crema/ink + DM Mono).
 
 ---
 
-## Puesta en marcha (desarrollo)
+## 🛠️ Puesta en marcha (desarrollo)
 
 ### Requisitos
 
@@ -57,11 +81,15 @@ siguiendo el design system del landing (amarillo/crema/ink + DM Mono).
 
 Desde la carpeta `ensamblia DB/`:
 
-    docker compose up -d
+```bash
+docker compose up -d
+```
 
 Verifica:
 
-    docker ps
+```bash
+docker ps
+```
 
 Debes ver:
 
@@ -74,19 +102,21 @@ Debes ver:
 
 Desde la raíz del repositorio:
 
-    python -m venv .venv
-    # Windows: .\.venv\Scripts\Activate.ps1
-    # Linux/Mac: source .venv/bin/activate
-    pip install -r requirements.txt
+```bash
+python -m venv .venv
+# Windows: .\.venv\Scripts\Activate.ps1
+# Linux/Mac: source .venv/bin/activate
+pip install -r requirements.txt
 
-    cp .env.example .env
-    # Edita .env con tus credenciales (por defecto ya funciona con el compose)
+cp .env.example .env
+# Edita .env con tus credenciales (por defecto ya funciona con el compose)
 
-    python manage.py migrate
-    python manage.py seed_data
-    python manage.py createsuperuser
+python manage.py migrate
+python manage.py seed_data
+python manage.py createsuperuser
 
-    python manage.py runserver
+python manage.py runserver
+```
 
 - API: http://127.0.0.1:8000/api
 - Swagger: http://127.0.0.1:8000/api/docs/
@@ -94,10 +124,12 @@ Desde la raíz del repositorio:
 
 ### 3. Front
 
-    cd frontend
-    npm install
-    cp .env.example .env
-    npm run dev
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
 
 - App: http://localhost:5173
 
@@ -105,7 +137,9 @@ Desde la raíz del repositorio:
 
 Si han entrado migraciones nuevas (por ejemplo `locales`, `matching` o `eventos`), aplícalas antes de arrancar:
 
-    python manage.py migrate
+```bash
+python manage.py migrate
+```
 
 Si no, las páginas nuevas devolverán error 500 porque faltarán sus tablas.
 
@@ -117,18 +151,21 @@ Si no, las páginas nuevas devolverán error 500 porque faltarán sus tablas.
 
 ---
 
-## Tests
+## 🧪 Tests
 
 ### Back
 
-    python -m pytest -q
+```bash
+python -m pytest -q
+```
 
-La primera vez después de que entren modelos nuevos, crea de nuevo la BD de test
-(`pytest.ini` la reutiliza y no ve las tablas nuevas):
+La primera vez después de que entren modelos nuevos, crea de nuevo la BD de test (`pytest.ini` la reutiliza y no ve las tablas nuevas):
 
-    python -m pytest -q --create-db
+```bash
+python -m pytest -q --create-db
+```
 
-330 tests. Cubren:
+**330 tests**. Cubren:
 
 - Auth (registro, login, tokens, 401/403)
 - Perfiles (CRUD, validaciones, N:M)
@@ -146,16 +183,20 @@ La primera vez después de que entren modelos nuevos, crea de nuevo la BD de tes
 
 ### Front
 
-    cd frontend
-    npm run test:run
-    npm run test
-    npm run test:coverage
+```bash
+cd frontend
+npm run test:run
+npm run test
+npm run test:coverage
+```
 
 Lint (no hay script `npm run lint`):
 
-    npx oxlint src
+```bash
+npx oxlint src
+```
 
-317 tests. Cubren:
+**317 tests**. Cubren:
 
 - `api/axios` (extractList, parseApiError, interceptor 401, barra final)
 - `AuthContext` (hidratación, login, logout, evento auth:unauthorized)
@@ -170,7 +211,7 @@ Lint (no hay script `npm run lint`):
 
 ---
 
-## Contrato MinIO híbrido
+## 🗄️ Contrato MinIO híbrido
 
 Los archivos viven en MinIO (S3-compatible) bajo dos prefijos con políticas distintas:
 
@@ -194,7 +235,7 @@ Tests de contrato:
 
 ---
 
-## Design system
+## 🎨 Design system
 
 El front usa CSS Modules en todas partes (cero estilos inline) y un design system en `src/components/ui/`.
 
@@ -207,30 +248,30 @@ El landing (`/`) mantiene su propio `landing.css` (diseño original), y el resto
 
 ---
 
-## Endpoints añadidos en octubre de 2026
+## 🆕 Endpoints añadidos en octubre de 2026
 
 La documentación completa está en Swagger (`/api/docs/`).
 
 | Método y ruta | Acceso | Para qué |
 |---|---|---|
 | `GET /api/locales/` | Público | Buscar locales (ciudad, comarca, aforo, tipo, estilo, texto). Con sesión, ordena por afinidad |
-| `GET` / `PUT /api/locales/<id>/` | Público / dueño | Datos de un local |
+| `GET / PUT /api/locales/<id>/` | Público / dueño | Datos de un local |
 | `GET /api/locales/<id>/artistas-sugeridos/` | Público | Músicos y grupos que encajan con un local |
 | `GET /api/match/?busco=musico\|grupo\|ensayo\|tocar\|anuncios` | Con sesión | Sugerencias con sus motivos |
-| `GET` / `PUT /api/match/anuncios/<id>/busqueda/` | Público / autor | "¿Qué buscas?" de un anuncio (si no lo tiene, se deduce del texto) |
+| `GET / PUT /api/match/anuncios/<id>/busqueda/` | Público / autor | "¿Qué buscas?" de un anuncio (si no lo tiene, se deduce del texto) |
 | `GET /api/match/anuncios/<id>/candidatos/` | Autor | Perfiles que encajan con su anuncio |
-| `GET` / `POST /api/eventos/` | Público / con sesión | Listar eventos (desde, hasta, ciudad, comarca, género, perfil) y publicar |
-| `GET` / `PUT` / `DELETE /api/eventos/<id>/` | Público / autor | Detalle, editar y borrar |
+| `GET / POST /api/eventos/` | Público / con sesión | Listar eventos (desde, hasta, ciudad, comarca, género, perfil) y publicar |
+| `GET / PUT / DELETE /api/eventos/<id>/` | Público / autor | Detalle, editar y borrar |
 | `GET /api/eventos/mis-perfiles/` | Con sesión | Perfiles con los que puedo publicar |
 
 ---
 
-## WebSockets
+## 🔌 WebSockets
 
-- Chat: `ws://localhost:8000/ws/chat/<chat_id>/?token=<JWT>`
+- **Chat**: `ws://localhost:8000/ws/chat/<chat_id>/?token=<JWT>`
   - Entrantes: `mensaje`, `typing`, `leido`, `editar_mensaje`, `borrar_mensaje`.
   - Salientes: `mensaje`, `typing`, `leido`, `status`, `presence_snapshot`, `mensaje_editado`, `mensaje_borrado`.
-- Notificaciones globales: `ws://localhost:8000/ws/notifications/?token=<JWT>`
+- **Notificaciones globales**: `ws://localhost:8000/ws/notifications/?token=<JWT>`
   - Salientes: `nuevo_mensaje`.
 
 Token: JWT en query string (`?token=`), validado por `JwtAuthMiddleware`.
@@ -239,57 +280,59 @@ Reconexión: el front reintenta cada 2s si el WS se cae.
 
 ---
 
-## Estructura
+## 📁 Estructura
 
-    Proyecto final - Ensamblia/
-    ├── .env.example
-    ├── manage.py
-    ├── pytest.ini
-    ├── requirements.txt
-    ├── README.md
-    ├── MIGRATION_NOTES.md
-    ├── minio-policy.json
-    ├── config/
-    │   ├── settings/
-    │   │   ├── base.py
-    │   │   ├── development.py
-    │   │   └── production.py
-    │   ├── asgi.py
-    │   ├── urls.py
-    │   └── wsgi.py
-    ├── apps/
-    │   ├── usuarios/
-    │   ├── catalogo/
-    │   ├── perfiles/
-    │   ├── anuncios/
-    │   ├── chats/
-    │   ├── multimedia/
-    │   ├── locales/      # datos de local y búsqueda con afinidad
-    │   ├── matching/     # match y "¿Qué buscas?" de anuncios
-    │   └── eventos/      # calendario de eventos
-    ├── ensamblia DB/
-    │   ├── docker-compose.yml
-    │   └── .env
-    └── frontend/
-        ├── src/
-        │   ├── api/
-        │   ├── components/
-        │   ├── context/
-        │   ├── hooks/
-        │   ├── pages/
-        │   ├── router/
-        │   ├── test/
-        │   ├── utils/
-        │   ├── App.jsx
-        │   ├── index.css
-        │   └── main.jsx
-        ├── vite.config.js
-        ├── jsconfig.json
-        └── README.md
+```
+Proyecto final - Ensamblia/
+├── .env.example
+├── manage.py
+├── pytest.ini
+├── requirements.txt
+├── README.md
+├── MIGRATION_NOTES.md
+├── minio-policy.json
+├── config/
+│   ├── settings/
+│   │   ├── base.py
+│   │   ├── development.py
+│   │   └── production.py
+│   ├── asgi.py
+│   ├── urls.py
+│   └── wsgi.py
+├── apps/
+│   ├── usuarios/
+│   ├── catalogo/
+│   ├── perfiles/
+│   ├── anuncios/
+│   ├── chats/
+│   ├── multimedia/
+│   ├── locales/
+│   ├── matching/
+│   └── eventos/
+├── ensamblia DB/
+│   ├── docker-compose.yml
+│   └── .env
+└── frontend/
+    ├── src/
+    │   ├── api/
+    │   ├── components/
+    │   ├── context/
+    │   ├── hooks/
+    │   ├── pages/
+    │   ├── router/
+    │   ├── test/
+    │   ├── utils/
+    │   ├── App.jsx
+    │   ├── index.css
+    │   └── main.jsx
+    ├── vite.config.js
+    ├── jsconfig.json
+    └── README.md
+```
 
 ---
 
-## Problemas conocidos
+## ⚠️ Problemas conocidos
 
 Ninguno bloqueante.
 
@@ -298,15 +341,31 @@ Cosas a vigilar:
 - URLs firmadas de `chat/*` caducan a los 300s. Si un usuario deja el chat abierto mucho tiempo, los adjuntos antiguos que se cargan al hacer scroll tendrán URLs caducadas. Pendiente: `onError` en AdjuntoPreview que re-firme.
 - Vídeos del chat: se muestran con controles nativos, sin lightbox. Los de multimedia (anuncios/perfil) sí se amplían. Decisión consciente.
 - WS de notificaciones en StrictMode: resuelto en G.3 (creación diferida del socket).
-- BDs locales creadas con el SQL antiguo de Node: a las tablas pivote les falta la columna `id` y algunos endpoints dan 500. Hay que recrear la BD con `migrate` (ver #66).
+- BDs locales creadas con el SQL antiguo de Node: a las tablas pivote les falta la columna `id` y algunos endpoints dan 500. Hay que recrear la BD con `migrate`.
 
 ---
 
-## Equipo
+---
 
-Proyecto final (IFCD0112) — 2026.
+## 📄 Licencia y derechos de autor
 
-- Maite
-- Marga
-- Raquel
-- Luis
+© 2026 **Ensamblia** — Proyecto final del ciclo **IFCD0112 (POO y Bases de Datos Relacionales)**.
+
+Todos los derechos reservados.
+
+Este proyecto ha sido desarrollado con fines académicos por el equipo de Ensamblia:
+
+- **Maite**
+- **Marga**
+- **Raquel**
+- **Luis**
+
+Queda prohibida la reproducción, distribución o uso comercial total o parcial de este software sin autorización expresa de los autores.
+
+Las librerías de terceros utilizadas (Django, React, Vite, etc.) mantienen sus propias licencias originales.
+
+---
+
+<p align="center">
+  <strong>🎶 Hecho para quienes no pueden dejar de escuchar.</strong>
+</p>
