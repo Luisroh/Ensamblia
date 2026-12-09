@@ -64,7 +64,12 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 STORAGES['default']['OPTIONS']['querystring_auth'] = True
 STORAGES['default']['OPTIONS']['querystring_expire'] = 300
 STORAGES['default']['OPTIONS']['default_acl'] = None
-
+# ============================================================
+# FORZAR URLs FIRMADAS TAMBIÉN EN public_media (sin dominio propio)
+# ============================================================
+STORAGES['public_media']['OPTIONS']['querystring_auth'] = True
+STORAGES['public_media']['OPTIONS']['querystring_expire'] = 300
+STORAGES['public_media']['OPTIONS']['default_acl'] = None
 # Endpoint público de MinIO (dominio con HTTPS, NUNCA la IP interna).
 # Ej: https://media.ensamblia.com
 MINIO_PUBLIC_URL = _require_env('MINIO_PUBLIC_URL')
