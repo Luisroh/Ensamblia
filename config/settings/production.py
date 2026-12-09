@@ -122,7 +122,8 @@ CHANNEL_LAYERS = {
     'default': {
         'BACKEND': 'channels_redis.core.RedisChannelLayer',
         'CONFIG': {
-            'hosts': [REDIS_URL],
+            # Forzamos un timeout mayor al de por defecto (5s) para evitar cortes en reposo
+            'hosts': [{'address': REDIS_URL, 'socket_timeout': 20}],
         },
     },
 }
